@@ -1,6 +1,6 @@
 import './style.css';
 
-const WHATSAPP_NUMBER = '584201354734';
+const WHATSAPP_NUMBER = '584121354734';
 
 const icon = {
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
