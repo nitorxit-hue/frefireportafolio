@@ -50,7 +50,7 @@ app.innerHTML = `
  <div class="hero-copy">
   <div class="eyebrow"><i></i> NITORTM STUDIO <b>·</b> FREE FIRE CONTENT</div>
   <div class="hero-brandline"><img src="/assets/images/free-fire-logo.webp" alt="Free Fire"><span>TU GRABACION, CON LA MEJOR EDICION</span></div>
-  <h1>NO ES SOLO<br>JUGAR. ES <em>IMPACTAR.</em></h1>
+  <h1>NO SOLO<br>JUEGA  <em>IMPACTA.</em></h1>
   <p class="hero-desc">Transformo tus mejores partidas en montajes, highlights y clips con ritmo, efectos y una identidad visual que se hace notar.</p>
   <div class="hero-actions"><a class="btn btn-gold" href="#tarifas">ELIGE TU PRESUPUESTO ${icon.arrow}</a><a class="btn btn-ghost" href="#trabajos">${icon.play} VER EDICIONES</a></div>
   <div class="hero-stats"><div><b>01</b><span>ESTILO PROPIO</span></div><div><b>9:16</b><span>LISTO PARA REDES</span></div><div><b>24/7</b><span>COTIZA POR WHATSAPP</span></div></div>
