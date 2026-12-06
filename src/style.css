@@ -1,171 +1,20 @@
-import './style.css';
-
-const WHATSAPP_NUMBER = '584121354734';
-const waLink = (message = '¡Hola NITORTM! Quiero cotizar una edición de Free Fire.') =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-const icon = {
-  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
-  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg>',
-  menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-  close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
-  whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.6L3 20.5l1.2-4.6A8.6 8.6 0 1 1 20.5 11.8Z"/><path d="M8.5 8.2c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1.1-.2-2.5-.9-3.8-2.1-1.4-1.3-2.3-2.8-2.5-3.9-.2-.8.1-1.5.7-2Z"/></svg>'
-};
-
-const videos = [
-  {title:'MONTAGE / HIGHLIGHTS',type:'montajes',tag:'COMPETITIVO',id:'eo3awMn2ka0'},
-  {title:'CLIPS PARA REDES',type:'shorts',tag:'FORMATO VERTICAL',id:'lRHooU98MrQ'},
-  {title:'HUMOR / MOMENTOS',type:'humor',tag:'ENTRETENIMIENTO',id:'vot_-7_6HlA'},
-  {title:'JUGADAS DESTACADAS',type:'montajes',tag:'FREE FIRE',id:'uOr0daOJ26I'},
-  {title:'CONTENIDO SHORTS',type:'shorts',tag:'REDES SOCIALES',id:'6lF6g_aaGJs'},
-  {title:'MOMENTOS DE PARTIDA',type:'humor',tag:'CLIPS',id:'2BDSGmWgykI'},
-  {title:'HIGHLIGHTS',type:'montajes',tag:'GAMEPLAY',id:'vmue9hrizzA'},
-  {title:'EDICIÓN VERTICAL',type:'shorts',tag:'9:16',id:'ktaUqGejA6A'},
-  {title:'CLIPS & MEMES',type:'humor',tag:'CREATIVIDAD',id:'guyeJ7JVbnQ'},
-  {title:'FREE FIRE EDIT',type:'montajes',tag:'NITORTM',id:'n-5FEFJ6AYA'}
-];
-const prices = [5,10,20,30,40,50,60];
-const app = document.querySelector('#app');
-
-function card(video,index){
-  return `<article class="video-card" data-category="${video.type}">
-    <button class="video-trigger" data-video="${video.id}" data-title="${video.title}" aria-label="Reproducir ${video.title}">
-      <span class="video-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg" alt="Miniatura de ${video.title}"><span class="play">${icon.play}</span><span class="clip-index">NTRM / 0${index+1}</span></span>
-    </button>
-    <div class="video-meta"><div><small>${video.tag}</small><h3>${video.title}</h3></div><span>0${index+1}</span></div>
-  </article>`;
-}
-
-app.innerHTML = `
-<header class="header">
- <a class="brand" href="#inicio"><span class="brand-mark">N</span><span>NITOR<small>FREE FIRE EDITOR</small></span></a>
- <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">${icon.menu}</button>
- <nav class="nav">
-  <a href="#inicio">INICIO</a><a href="#trabajos">PORTAFOLIO</a><a href="#modos">MODOS DE EDICIÓN</a><a href="#tarifas">PRECIOS</a><a href="#contacto" class="nav-cta">COTIZAR ${icon.arrow}</a>
- </nav>
-</header>
-<main>
-<section class="hero" id="inicio">
- <div class="hero-bg"></div><div class="hero-shade"></div><div class="hero-grid"></div>
- <div class="hero-copy">
-  <div class="eyebrow"><i></i> NITORTM STUDIO <b>·</b> FREE FIRE CONTENT</div>
-  <div class="hero-brandline"><img src="/assets/images/free-fire-logo.webp" alt="Free Fire"><span>TU GAMEPLAY, EN OTRO NIVEL</span></div>
-  <h1>NO ES SOLO<br>JUGAR. ES <em>IMPACTAR.</em></h1>
-  <p class="hero-desc">Transformo tus mejores partidas en montajes, highlights y clips con ritmo, efectos y una identidad visual que se hace notar.</p>
-  <div class="hero-actions"><a class="btn btn-gold" href="#tarifas">ELIGE TU PRESUPUESTO ${icon.arrow}</a><a class="btn btn-ghost" href="#trabajos">${icon.play} VER EDICIONES</a></div>
-  <div class="hero-stats"><div><b>01</b><span>ESTILO PROPIO</span></div><div><b>9:16</b><span>LISTO PARA REDES</span></div><div><b>24/7</b><span>COTIZA POR WHATSAPP</span></div></div>
- </div>
- <div class="hero-character"><div class="character-ring"></div><img src="/assets/images/freefire-character.png" alt="Personaje de Free Fire con capucha y máscara"><div class="rank-chip"><img src="/assets/images/rank-v.webp" alt="Insignia de rango"><span><small>RANK UP YOUR CONTENT</small><b>HEROIC ENERGY</b></span></div><div class="hero-coordinate">NTRM // 001<br><span>BERMUDA SECTOR</span></div></div>
- <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span>VENEZUELA · WORLDWIDE CLIENTS</span></div>
-</section>
-<div class="ticker"><div>FREE FIRE <b>✦</b> VIDEO EDITING <b>✦</b> HIGHLIGHTS <b>✦</b> MONTAGES <b>✦</b> SHORTS & REELS <b>✦</b> NITORTM <b>✦</b> </div></div>
-
-<section class="section portfolio" id="trabajos">
- <div class="section-heading"><div><span class="section-tag">01 / SELECTED WORK</span><h2>PORTA<span>FOLIO.</span></h2></div><p>Ediciones para que cada baja,<br>jugada y momento tenga presencia.</p></div>
- <div class="filters"><div class="filter-group"><button class="filter active" data-filter="todos">TODOS</button><button class="filter" data-filter="montajes">MONTAGES</button><button class="filter" data-filter="shorts">SHORTS</button><button class="filter" data-filter="humor">HUMOR / CLIPS</button></div><span>10 CLIPS <i>●</i> PLAY TO PREVIEW</span></div>
- <div class="video-grid">${videos.map(card).join('')}</div>
- <div class="portfolio-foot"><span>¿TIENES UNA IDEA EN MENTE?</span><a href="#contacto">HAGÁMOSLA REALIDAD ${icon.arrow}</a></div>
-</section>
-
-<section class="modes section" id="modos">
- <div class="section-heading"><div><span class="section-tag">02 / CHOOSE YOUR MODE</span><h2>ESCOGE TU<br><span>ESTILO.</span></h2></div><p>No todos los clips necesitan la misma energía.<br>Elige el enfoque que va con tu gameplay.</p></div>
- <div class="mode-grid">
-  <article class="mode-card mode-main"><div class="mode-number">MODE 01</div><div class="mode-icon">⚡</div><h3>HIGHLIGHTS<br>& MONTAGES</h3><p>Clutch, headshots, eliminaciones, sincronización musical, transiciones y efectos de impacto.</p><a href="#tarifas" data-style="Highlights / Montage">ELEGIR ESTE ESTILO ${icon.arrow}</a></article>
-  <article class="mode-card"><div class="mode-number">MODE 02</div><div class="mode-icon">▣</div><h3>SHORTS<br>& REELS</h3><p>Formato vertical, cortes ágiles, subtítulos y ritmo pensado para captar atención.</p><a href="#tarifas" data-style="Shorts / Reels">ELEGIR ESTE ESTILO ${icon.arrow}</a></article>
-  <article class="mode-card"><div class="mode-number">MODE 03</div><div class="mode-icon">✳</div><h3>MEMES<br>& MOMENTOS</h3><p>Humor, zooms, sonidos, memes y recursos visuales para darle personalidad a tus clips.</p><a href="#tarifas" data-style="Humor / Memes">ELEGIR ESTE ESTILO ${icon.arrow}</a></article>
- </div>
-</section>
-
-<section class="pricing section" id="tarifas">
- <div class="section-heading"><div><span class="section-tag">03 / YOUR BUDGET, YOUR EDIT</span><h2>ARMA TU<br><span>COTIZACIÓN.</span></h2></div><p>Selecciona cuánto quieres invertir.<br>Te responderé con una propuesta según tu idea.</p></div>
- <div class="pricing-layout">
-  <div class="price-panel">
-   <div class="panel-top"><span>01 — SELECCIONA TU PRESUPUESTO</span><span class="live-dot">● ONLINE</span></div>
-   <p class="price-help">¿Cuánto tienes pensado invertir por tu video?</p>
-   <div class="price-options" role="group" aria-label="Seleccionar presupuesto">
-    ${prices.map((p,i)=>`<button class="price-option ${i===0?'selected':''}" type="button" data-price="${p}" aria-pressed="${i===0}"><small>${i===0?'STARTER':i===1?'BASIC':i===2?'PLUS':i===3?'PRO':i===4?'ELITE':i===5?'MASTER':'LEGEND'}</small><strong><sup>$</sup>${p}</strong><span>USD</span></button>`).join('')}
-   </div>
-   <div class="selected-summary"><span>PRESUPUESTO SELECCIONADO</span><strong id="selected-price">$5 <small>USD</small></strong></div>
-   <p class="price-disclaimer">El monto es tu presupuesto de referencia, no una tarifa fija por cualquier edición. El precio final se confirma por WhatsApp según duración, complejidad, material y revisiones.</p>
-  </div>
-  <aside class="pricing-aside"><img src="/assets/images/rank-v.webp" alt="" class="pricing-rank"><span class="section-tag">CUSTOM EDIT REQUEST</span><h3>Tu idea.<br><em>Tu presupuesto.</em></h3><p>Cuéntame qué quieres conseguir y te diré qué tipo de edición podemos realizar dentro de tu rango.</p><a class="btn btn-gold" href="#contacto">PERSONALIZAR MI PEDIDO ${icon.arrow}</a></aside>
- </div>
-</section>
-
-<section class="map-section">
- <div class="map-image"><img src="/assets/images/bermuda-map.webp" alt="Paisaje del mapa Bermuda de Free Fire"></div>
- <div class="map-copy"><span class="section-tag">BERMUDA / DROP ZONE</span><h2>QUE TU CLIP<br>NO PASE <em>DESAPERCIBIDO.</em></h2><p>Desde una jugada decisiva hasta un montaje completo: hacemos que el momento se sienta.</p></div>
-</section>
-
-<section class="process section" id="proceso">
- <div class="section-heading"><div><span class="section-tag">04 / HOW IT WORKS</span><h2>DEL CLIP<br><span>AL BOOYAH.</span></h2></div><p>Un proceso directo, claro y sin complicaciones.</p></div>
- <div class="steps"><article><b>01</b><h3>ELIGE</h3><p>Selecciona estilo y presupuesto.</p></article><article><b>02</b><h3>CUÉNTAME</h3><p>Envíame tu idea y tus clips o referencias.</p></article><article><b>03</b><h3>EDITAMOS</h3><p>Confirmamos alcance, tiempos y detalles.</p></article><article><b>04</b><h3>ENTREGA</h3><p>Recibes el video final según lo acordado.</p></article></div>
-</section>
-
-<section class="contact section" id="contacto">
- <div class="contact-bg"></div><div class="contact-head"><span class="section-tag">05 / START YOUR PROJECT</span><h2>READY TO<br><em>LEVEL UP?</em></h2><p>Completa los datos y WhatsApp abrirá tu mensaje listo para enviar.</p></div>
- <form class="quote-form" id="quote-form">
-  <label>PLAYER NAME<input name="name" maxlength="60" placeholder="Tu nombre o nickname" required></label>
-  <label>TIPO DE EDICIÓN<select name="style" required><option value="">Selecciona el modo</option><option>Highlights / Montage</option><option>Shorts / Reels</option><option>Humor / Memes</option><option>Edición personalizada</option></select></label>
-  <fieldset class="form-budget"><legend>PRESUPUESTO ELEGIDO</legend><div id="form-price" class="form-price">$5 USD</div><input type="hidden" name="budget" value="$5 USD"><a href="#tarifas">CAMBIAR PRESUPUESTO ↗</a></fieldset>
-  <label class="full">CUÉNTAME SOBRE TU VIDEO<textarea name="details" rows="4" maxlength="700" placeholder="Ej: quiero un montage de 40 segundos, con música intensa, efectos y sincronización..."></textarea></label>
-  <button class="btn btn-gold submit-btn" type="submit">ENVIAR SOLICITUD POR WHATSAPP ${icon.whatsapp}</button>
-  <p class="form-note">No se envía nada automáticamente: podrás revisar y enviar el mensaje desde WhatsApp.</p>
- </form>
- <div class="direct-contact"><span>CONTACTO DIRECTO</span><a href="https://wa.me/584121354734" target="_blank" rel="noopener">${icon.whatsapp} +58 412-1354734</a></div>
-</section>
-</main>
-<footer class="footer"><a class="brand" href="#inicio"><span class="brand-mark">N</span><span>NITOR<small>FREE FIRE EDITOR</small></span></a><span>INDEPENDENT VIDEO EDITING PORTFOLIO</span><span>© <b id="year"></b> NITORTM</span><p>Free Fire es una marca de Garena. NITORTM es un servicio independiente y no está afiliado, patrocinado ni respaldado por Garena.</p></footer>
-<a class="floating-wa" href="${waLink('¡Hola NITORTM! Quiero consultar una edición de Free Fire.')}" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">${icon.whatsapp}</a>
-<div class="video-modal" id="video-modal" aria-hidden="true"><button class="modal-close" aria-label="Cerrar">${icon.close}</button><div class="modal-content"><p id="modal-title"></p><div id="modal-frame"></div></div></div>
-`;
-
-const menuButton=document.querySelector('.menu-toggle'), nav=document.querySelector('.nav');
-menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.innerHTML=open?icon.close:icon.menu;});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.innerHTML=icon.menu;}));
-
-document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelector('.filter.active')?.classList.remove('active');btn.classList.add('active');
- document.querySelectorAll('.video-card').forEach(card=>card.hidden=btn.dataset.filter!=='todos'&&card.dataset.category!==btn.dataset.filter);
-}));
-
-let selectedPrice=5;
-function setPrice(price){
- selectedPrice=Number(price);
- document.querySelectorAll('.price-option').forEach(btn=>{const active=Number(btn.dataset.price)===selectedPrice;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',String(active));});
- document.querySelector('#selected-price').innerHTML=`$${selectedPrice} <small>USD</small>`;
- document.querySelector('#form-price').textContent=`$${selectedPrice} USD`;
- document.querySelector('[name="budget"]').value=`$${selectedPrice} USD`;
-}
-document.querySelectorAll('.price-option').forEach(btn=>btn.addEventListener('click',()=>setPrice(btn.dataset.price)));
-document.querySelectorAll('[data-style]').forEach(link=>link.addEventListener('click',()=>{const select=document.querySelector('[name="style"]');select.value=link.dataset.style;}));
-
-const modal=document.querySelector('#video-modal'), frame=document.querySelector('#modal-frame');
-function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');frame.innerHTML='';document.body.classList.remove('locked');}
-document.querySelectorAll('.video-trigger').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelector('#modal-title').textContent=btn.dataset.title;
- frame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.video)}?autoplay=1&rel=0" title="${btn.dataset.title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
- modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('locked');
-}));
-document.querySelector('.modal-close').addEventListener('click',closeModal);
-modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-
-document.querySelector('#quote-form').addEventListener('submit',e=>{
- e.preventDefault();
- const data=new FormData(e.currentTarget);
- const name=String(data.get('name')||'').trim();
- const style=String(data.get('style')||'').trim();
- const budget=String(data.get('budget')||`$${selectedPrice} USD`).trim();
- const details=String(data.get('details')||'').trim()||'Quiero conversar sobre una edición y conocer qué podemos realizar con este presupuesto.';
- const message=[
-  '¡Hola NITORTM! Quiero cotizar una edición de Free Fire.','',
-  `*Jugador:* ${name}`,`*Tipo de edición:* ${style}`,`*Mi presupuesto:* ${budget}`,
-  `*Detalles del video:* ${details}`,'','Quedo atento/a. ¡Gracias!'
- ].join('\n');
- window.open(waLink(message),'_blank','noopener,noreferrer');
-});
-
-document.querySelector('#year').textContent=new Date().getFullYear();
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
-document.querySelectorAll('.video-card,.mode-card,.steps article,.pricing-layout,.contact-head,.quote-form').forEach(el=>observer.observe(el));
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{font-family:Inter,Arial,sans-serif;color:#f4f4f4;background:#08090b;font-synthesis:none;text-rendering:optimizeLegibility;--gold:#ffb21a;--gold2:#ffd15a;--orange:#f36a13;--line:#ffffff20;--muted:#a3a5ab;--display:'Barlow Condensed',Impact,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:#08090b;color:#f4f4f4}body.locked{overflow:hidden}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}::selection{background:var(--gold);color:#111}
+.header{height:78px;position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,90px);background:#08090beF;border-bottom:1px solid #ffffff15;backdrop-filter:blur(20px)}
+.brand{display:flex;align-items:center;gap:11px;font:900 25px var(--display);letter-spacing:1px}.brand-mark{width:39px;height:39px;display:grid;place-items:center;background:linear-gradient(145deg,#ffcf48,#f27812);color:#17100a;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}.brand small{display:block;font:800 7px Inter;letter-spacing:2px;color:#92949b;margin-top:4px}.nav{display:flex;align-items:center;gap:clamp(16px,2.5vw,34px)}.nav>a{font-size:9px;letter-spacing:1.1px;font-weight:900;color:#c5c6ca;transition:.2s}.nav>a:hover{color:var(--gold)}.nav .nav-cta{padding:14px 17px;background:linear-gradient(120deg,#ffbd28,#f07812);color:#17100a;display:flex;align-items:center;gap:12px}.nav-cta svg,.btn svg,.mode-card a svg,.portfolio-foot svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}.menu-toggle{display:none;background:none;border:0;color:white}.menu-toggle svg{width:25px;fill:none;stroke:currentColor;stroke-width:2}
+.hero{min-height:690px;position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;overflow:hidden;padding:72px clamp(22px,8vw,125px) 82px;background:#090a0c}.hero-bg{position:absolute;inset:0;background:url('/assets/images/bermuda-map.webp') center/cover;opacity:.38;filter:saturate(.8)}.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#08090b 0%,#08090beF 36%,#08090b90 72%,#08090b55),linear-gradient(0deg,#08090b 0%,transparent 40%,#08090b55)}.hero-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,#000,transparent)}.hero-copy,.hero-character{position:relative;z-index:2}.eyebrow,.section-tag{font-size:9px;letter-spacing:2px;font-weight:900;color:#c0c1c6}.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow i,.live-dot{width:7px;height:7px;border-radius:50%;background:#52dc8d;box-shadow:0 0 12px #52dc8d}.eyebrow b{color:var(--gold)}.hero-brandline{display:flex;align-items:center;gap:17px;margin:28px 0 10px}.hero-brandline img{width:112px;height:auto;object-fit:contain;mix-blend-mode:screen}.hero-brandline span{color:var(--gold);font-size:9px;letter-spacing:2.2px;font-weight:900}.hero h1,.section-heading h2,.contact-head h2{font:900 clamp(68px,8.6vw,120px)/.79 var(--display);letter-spacing:-1.7px;margin:0}.hero h1 em,.section-heading h2 span,.contact-head h2 em,.map-copy em{font-style:normal;color:var(--gold)}.hero-desc{max-width:510px;color:#b7b8be;font-size:13px;line-height:1.9;margin:27px 0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{min-height:49px;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:9px;letter-spacing:1px;font-weight:900;border:1px solid transparent;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}.btn-gold{background:linear-gradient(120deg,#ffd15a,#f28a12);color:#17100a;box-shadow:0 10px 32px #e98b1b30}.btn-ghost{border-color:#ffffff45;background:#ffffff08;color:#fff}.hero-stats{display:flex;gap:22px;margin-top:49px}.hero-stats div{display:grid;gap:5px;padding-right:22px;border-right:1px solid #ffffff2b}.hero-stats div:last-child{border:0}.hero-stats b{font:800 22px var(--display);color:var(--gold)}.hero-stats span{font-size:7px;letter-spacing:1px;color:#9a9ca3;font-weight:800}.hero-character{justify-self:end;width:min(100%,480px);height:520px;display:flex;align-items:end;justify-content:center}.hero-character>img{height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 25px 35px #000c);position:relative;z-index:2}.character-ring{position:absolute;width:370px;height:370px;top:12%;left:50%;transform:translateX(-50%);border:1px solid #ffb21a55;border-radius:50%;box-shadow:0 0 80px #f6a21b20,inset 0 0 60px #f6a21b13}.character-ring:before,.character-ring:after{content:"";position:absolute;inset:22px;border:1px dashed #ffb21a40;border-radius:50%}.character-ring:after{inset:-22px;border-color:#ffffff20}.rank-chip{position:absolute;z-index:4;left:-4%;bottom:10%;display:flex;align-items:center;gap:12px;padding:10px 17px 10px 10px;background:#101216eF;border:1px solid #ffb21a60;box-shadow:0 15px 40px #000b}.rank-chip img{width:48px;height:48px;object-fit:contain}.rank-chip span{display:grid;gap:5px}.rank-chip small{font-size:7px;letter-spacing:1.4px;color:#a8aab0}.rank-chip b{font:800 17px var(--display);letter-spacing:1px;color:var(--gold)}.hero-coordinate{position:absolute;right:0;top:15%;font:800 8px/1.9 Inter;letter-spacing:1px;color:#d5d6da;text-align:right}.hero-coordinate span{color:var(--gold)}.hero-bottom{position:absolute;z-index:2;bottom:20px;left:clamp(22px,8vw,125px);right:clamp(22px,8vw,125px);display:flex;justify-content:space-between;color:#85878d;font-size:7px;letter-spacing:1.8px}
+.ticker{overflow:hidden;background:linear-gradient(90deg,#f28a12,#ffca42);color:#17100a;padding:14px 0;white-space:nowrap}.ticker div{font:900 14px var(--display);letter-spacing:2px;word-spacing:14px;animation:slide 30s linear infinite}.ticker b{color:#6a3106}@keyframes slide{to{transform:translateX(-35%)}}
+.section{padding:104px clamp(22px,8vw,125px)}.portfolio{background:#0d0f12}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:42px}.section-heading h2{font-size:clamp(58px,7vw,92px);line-height:.82;margin-top:17px}.section-heading>p{font-size:11px;line-height:1.9;color:#a2a4aa;margin:0 0 5px}.filters{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}.filter-group{display:flex;gap:7px;flex-wrap:wrap}.filter{padding:10px 14px;background:#171a1f;border:1px solid #ffffff20;color:#aeb0b6;font-size:8px;font-weight:900;letter-spacing:1px}.filter.active,.filter:hover{background:var(--gold);border-color:var(--gold);color:#17100a}.filters>span{font-size:8px;letter-spacing:1px;color:#7e8188}.filters i{color:var(--gold);font-style:normal}.video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.video-card{min-width:0;background:#15181d;border:1px solid #ffffff16;transition:.25s}.video-card:hover{transform:translateY(-5px);border-color:#d9952d}.video-card[hidden]{display:none}.video-trigger{display:block;width:100%;padding:0;border:0;background:none;color:white;text-align:left}.video-thumb{display:block;position:relative;aspect-ratio:9/13;overflow:hidden;background:#24262a}.video-thumb:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000b)}.video-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.video-card:hover img{transform:scale(1.06)}.play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#ffb21aeb;color:#15100a;box-shadow:0 0 0 8px #ffb21a30}.play svg{width:21px;height:21px;fill:currentColor}.clip-index{position:absolute;z-index:2;bottom:12px;left:12px;font:800 8px Inter;letter-spacing:1px}.video-meta{display:flex;justify-content:space-between;align-items:center;padding:13px}.video-meta small{font-size:7px;letter-spacing:1.2px;color:var(--gold);font-weight:900}.video-meta h3{font:800 17px var(--display);margin:5px 0 0}.video-meta>span{font:800 10px var(--display);color:#676a70}.portfolio-foot{display:flex;justify-content:space-between;gap:20px;margin-top:25px;padding-top:18px;border-top:1px solid #ffffff20;font-size:8px;font-weight:900;letter-spacing:1px;color:#a0a2a8}.portfolio-foot a{display:flex;align-items:center;gap:9px;color:var(--gold)}
+.modes{background:#090a0c}.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.mode-card{position:relative;min-height:340px;padding:25px;background:linear-gradient(145deg,#1a1d22,#101216);border:1px solid #ffffff1c;overflow:hidden;transition:.25s}.mode-card:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-80px;top:30px;background:#ffad1710;filter:blur(35px)}.mode-card:hover{transform:translateY(-5px);border-color:#c38b31}.mode-main{background:linear-gradient(145deg,#352515,#15130f);border-color:#9a6a27}.mode-number{font-size:8px;letter-spacing:1.8px;color:#9b9da3;font-weight:900}.mode-icon{margin:30px 0 14px;color:var(--gold);font-size:31px}.mode-card h3{font:900 37px/.85 var(--display);margin:0 0 17px}.mode-card p{max-width:320px;color:#a9abb1;font-size:10px;line-height:1.8;min-height:54px}.mode-card a{display:inline-flex;align-items:center;gap:10px;margin-top:17px;font-size:8px;font-weight:900;letter-spacing:1px;color:var(--gold)}
+.pricing{background:#111419}.pricing-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:16px}.price-panel,.pricing-aside{border:1px solid #ffffff20;background:#171b21;padding:26px}.panel-top{display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:1.3px;font-weight:900;color:#bfc1c7}.live-dot{display:inline-flex;width:auto;height:auto;background:none;box-shadow:none;color:#59d995}.price-help{font-size:13px;color:#c6c8ce;margin:25px 0 17px}.price-options{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.price-option{min-height:95px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:12px;background:#0d1014;border:1px solid #ffffff20;color:#fff;text-align:left;transition:.2s}.price-option:hover{border-color:var(--gold)}.price-option.selected{border-color:var(--gold);background:linear-gradient(145deg,#3a2a12,#18150f);box-shadow:inset 0 0 0 1px #ffb21a55}.price-option small{font-size:7px;letter-spacing:1.2px;color:#9b9da4;font-weight:900}.price-option strong{font:900 34px/.95 var(--display);margin-top:7px;color:var(--gold)}.price-option sup{font:800 15px Inter;vertical-align:top;margin-right:2px}.price-option>span{font-size:7px;letter-spacing:1px;color:#858890;margin-top:3px}.selected-summary{display:flex;align-items:center;justify-content:space-between;padding:17px 0;margin-top:18px;border-top:1px solid #ffffff20}.selected-summary>span{font-size:8px;letter-spacing:1.2px;color:#a5a7ad;font-weight:900}.selected-summary strong{font:900 30px var(--display);color:var(--gold)}.selected-summary small{font:800 9px Inter;color:#a8aab0}.price-disclaimer{font-size:9px;line-height:1.8;color:#858891;margin:0}.pricing-aside{position:relative;overflow:hidden;background:linear-gradient(145deg,#292015,#121418)}.pricing-rank{position:absolute;width:112px;height:112px;object-fit:contain;right:12px;top:8px;opacity:.72}.pricing-aside h3{font:900 43px/.9 var(--display);margin:18px 0}.pricing-aside h3 em{font-style:normal;color:var(--gold)}.pricing-aside p{font-size:10px;line-height:1.8;color:#b3b5bb;max-width:280px;margin-bottom:25px}.pricing-aside .btn{font-size:8px;padding:0 13px}
+.map-section{min-height:350px;position:relative;display:flex;align-items:center;overflow:hidden;padding:70px clamp(22px,8vw,125px)}.map-image{position:absolute;inset:0}.map-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}.map-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08090bf2,#08090bc9 48%,#08090b66),linear-gradient(0deg,#08090b99,transparent)}.map-copy{position:relative;z-index:1;max-width:650px}.map-copy h2{font:900 clamp(48px,6vw,76px)/.86 var(--display);margin:16px 0}.map-copy p{font-size:11px;color:#c1c3c8;line-height:1.8;max-width:400px}
+.process{background:#0b0d10}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.steps article{padding-top:18px;border-top:1px solid #ffffff35}.steps article>b{font:900 31px var(--display);color:var(--gold)}.steps h3{font:900 21px var(--display);margin:20px 0 8px}.steps p{font-size:10px;line-height:1.8;color:#a0a2a8;max-width:220px}
+.contact{position:relative;overflow:hidden;background:#15130f;display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;align-items:center}.contact-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 0 50%,#80500f55,transparent 50%),linear-gradient(110deg,#17130e,#0b0d10)}.contact-head,.quote-form,.direct-contact{position:relative;z-index:1}.contact-head h2{font-size:clamp(60px,7vw,94px);margin:19px 0}.contact-head p{font-size:11px;line-height:1.8;color:#b2b4b9;max-width:340px}.quote-form{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:24px;background:#101317;border:1px solid #ffffff25;box-shadow:0 20px 70px #0006}.quote-form label{display:grid;gap:8px;font-size:8px;font-weight:900;letter-spacing:1.2px;color:#c5c7cc}.quote-form input,.quote-form select,.quote-form textarea{width:100%;min-width:0;background:#090c10;color:#f4f4f4;border:1px solid #ffffff24;padding:13px 14px;outline:none;border-radius:0;font-size:11px}.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{border-color:var(--gold)}.quote-form input::placeholder,.quote-form textarea::placeholder{color:#73767d}.quote-form select option{background:#111}.quote-form textarea{resize:vertical;min-height:95px}.quote-form .full,.form-budget,.submit-btn,.form-note{grid-column:1/-1}.form-budget{border:1px solid #ffffff20;margin:0;padding:12px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}.form-budget legend{font-size:8px;letter-spacing:1.2px;font-weight:900;color:#bfc1c7;padding:0 5px}.form-price{font:900 26px var(--display);color:var(--gold)}.form-budget a{grid-column:2;grid-row:1/3;font-size:8px;font-weight:900;color:#d8a747}.submit-btn{width:100%;border:0}.form-note{font-size:8px;color:#8f9299;text-align:center;margin:0}.direct-contact{grid-column:2;display:flex;align-items:center;justify-content:space-between;margin-top:-4px;padding:0 4px}.direct-contact>span{font-size:8px;letter-spacing:1.4px;color:#9a9ca2;font-weight:900}.direct-contact a{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:900;color:#fff}.direct-contact svg{width:17px;fill:none;stroke:#5bd88c;stroke-width:1.6}
+.footer{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;padding:25px clamp(22px,6vw,90px);border-top:1px solid #ffffff1a;background:#08090b}.footer>span{font-size:7px;letter-spacing:1px;color:#81838a}.footer>span:last-of-type b{color:var(--gold)}.footer p{grid-column:1/-1;margin:0;color:#777a81;font-size:8px;line-height:1.6}.floating-wa{position:fixed;right:22px;bottom:22px;z-index:50;width:53px;height:53px;border-radius:50%;display:grid;place-items:center;background:#20bd68;color:white;box-shadow:0 8px 28px #000a;transition:.2s}.floating-wa:hover{transform:translateY(-4px) scale(1.04)}.floating-wa svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.5}
+.video-modal{position:fixed;inset:0;z-index:100;background:#000e;display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(10px)}.video-modal.open{display:flex}.modal-content{width:min(430px,100%)}.modal-content>p{font:900 16px var(--display);letter-spacing:1px}.modal-content>div{aspect-ratio:9/16;background:#111}.modal-content iframe{width:100%;height:100%;border:0}.modal-close{position:absolute;right:22px;top:20px;width:44px;height:44px;background:#15181d;border:1px solid #ffffff50;color:white}.modal-close svg{width:20px;fill:none;stroke:currentColor;stroke-width:2}
+.video-card,.mode-card,.steps article,.pricing-layout,.contact-head,.quote-form{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.visible{opacity:1;transform:translateY(0)}
+@media(max-width:1000px){.video-grid{grid-template-columns:repeat(3,1fr)}.hero{padding-left:6vw;padding-right:6vw}.section{padding-left:6vw;padding-right:6vw}.contact{gap:4%}.pricing-layout{grid-template-columns:1.2fr .8fr}}
+@media(max-width:760px){.header{height:68px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:67px;left:0;right:0;padding:10px 22px 20px;background:#0d1014;border-bottom:1px solid #ffffff25;flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav>a{padding:15px 5px;border-bottom:1px solid #ffffff12}.nav .nav-cta{margin-top:10px;justify-content:space-between}.hero{display:flex;flex-direction:column;align-items:stretch;padding-top:58px;min-height:auto;gap:22px}.hero h1{font-size:clamp(70px,15vw,105px)}.hero-character{width:min(100%,420px);height:410px;align-self:center}.character-ring{width:300px;height:300px;top:7%}.rank-chip{left:0;bottom:7%}.hero-coordinate{right:2%;top:8%}.hero-stats{margin-top:35px;gap:14px}.hero-stats div{padding-right:14px}.hero-bottom{position:relative;left:auto;right:auto;bottom:auto;margin-top:0}.section{padding:78px 22px}.section-heading{align-items:flex-start;flex-direction:column;margin-bottom:30px}.section-heading>p{font-size:10px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.video-meta{padding:10px}.video-meta h3{font-size:15px}.filters{align-items:flex-start;flex-direction:column}.filters>span{display:none}.mode-grid{grid-template-columns:1fr}.mode-card{min-height:290px}.pricing-layout{grid-template-columns:1fr}.pricing-aside{min-height:280px}.price-panel{padding:19px}.price-options{grid-template-columns:repeat(4,1fr)}.map-section{min-height:320px;padding:60px 22px}.steps{grid-template-columns:repeat(2,1fr);row-gap:30px}.contact{grid-template-columns:1fr;gap:30px}.contact-head{text-align:center}.contact-head p{margin-left:auto;margin-right:auto}.quote-form{padding:18px}.direct-contact{grid-column:1;gap:12px}.footer{grid-template-columns:1fr auto}.footer>span:nth-of-type(1){grid-column:1/-1;grid-row:2}.footer p{grid-row:3}.footer>span:last-of-type{grid-column:2;grid-row:1}}
+@media(max-width:480px){.brand{font-size:22px}.hero h1{font-size:clamp(64px,16vw,84px)}.hero-desc{font-size:12px}.hero-actions{display:grid;grid-template-columns:1fr}.hero-character{height:350px}.character-ring{width:255px;height:255px}.rank-chip{transform:scale(.86);transform-origin:left bottom}.hero-stats{justify-content:space-between;gap:8px}.hero-stats div{padding-right:8px}.hero-stats b{font-size:19px}.hero-stats span{font-size:6px;letter-spacing:.5px}.hero-bottom{font-size:6px}.video-grid{grid-template-columns:1fr 1fr}.video-thumb{aspect-ratio:9/14}.filter-group{gap:5px}.filter{padding:9px 8px;font-size:7px}.portfolio-foot{align-items:flex-start;flex-direction:column}.section-heading h2{font-size:clamp(58px,14vw,78px)}.price-options{grid-template-columns:repeat(2,1fr)}.price-option{min-height:82px}.selected-summary strong{font-size:26px}.pricing-aside h3{font-size:40px}.steps{gap:22px 14px}.steps h3{font-size:18px}.quote-form{grid-template-columns:1fr}.quote-form label,.quote-form .full,.form-budget,.submit-btn,.form-note{grid-column:1}.direct-contact{align-items:flex-start;flex-direction:column}.footer{grid-template-columns:1fr}.footer>span:nth-of-type(1),.footer>span:last-of-type{grid-column:1;grid-row:auto}.footer p{grid-row:auto}.floating-wa{width:48px;height:48px;right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.video-card,.mode-card,.steps article,.pricing-layout,.contact-head,.quote-form{opacity:1;transform:none}}
