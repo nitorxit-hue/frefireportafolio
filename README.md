@@ -1,45 +1,45 @@
-# NITORTM — Portafolio de edición Free Fire
+# NITORTM — Portafolio Free Fire (versión mejorada)
 
-Proyecto inicial desarrollado con Vite + HTML/CSS/JavaScript. Está preparado para desplegarse en Vercel desde GitHub.
+Proyecto Vite + JavaScript + CSS, listo para GitHub y Vercel.
 
-## Incluye
-- Diseño responsive para móvil y escritorio.
-- Identidad visual NITORTM en negro, rojo y estética gaming/pixel.
-- Las cuatro imágenes que compartiste, guardadas localmente en `public/assets/images/`.
-- Secciones de inicio, trabajos, estilos, sobre mí y contacto.
-- Tres espacios verticales para integrar YouTube Shorts.
-- Navegación móvil y animaciones CSS.
+## Qué incluye
+- Diseño responsive en negro, rojo y blanco que conserva la identidad NITORTM.
+- Galería de 10 videos con miniaturas de YouTube, filtros y reproductor emergente.
+- Servicios, proceso de trabajo, presentación, preguntas frecuentes y contacto.
+- Formulario de cotización que prepara el mensaje en WhatsApp.
+- Botón flotante de WhatsApp y navegación móvil.
+- Animaciones suaves y soporte para usuarios que prefieren movimiento reducido.
+- Conserva las imágenes originales dentro de `public/assets/images/`.
 
-## Ejecutar localmente
-1. Instala Node.js LTS.
-2. Abre esta carpeta en una terminal.
-3. Ejecuta `npm install`.
-4. Ejecuta `npm run dev`.
-5. Abre la dirección local que indique Vite.
+## Contacto
+El WhatsApp configurado en `src/main.js` es `+58 420 135 4734`.
+Para cambiarlo, modifica `WHATSAPP_NUMBER` (solo dígitos, con código de país).
 
-## Añadir YouTube Shorts
-Abre `src/main.js` y busca el arreglo `shorts` al principio del archivo.
-En cada objeto, cambia `id: ''` por el ID del Short. Ejemplo: para
-`https://www.youtube.com/shorts/ABC123xyz`, el ID es `ABC123xyz`.
+## Videos
+Los 10 IDs de YouTube se encuentran en el arreglo `videos` al principio de `src/main.js`.
+Para cambiar un video, reemplaza el valor `id` por el identificador del video de YouTube.
+Ejemplo: `https://www.youtube.com/shorts/ABC123xyz` → `id: 'ABC123xyz'`.
+Si un video no permite inserción, activa la opción de permitir inserción en YouTube Studio o utiliza otro video público.
 
-El sitio utiliza el reproductor incrustado de YouTube en formato vertical.
-Asegúrate de que el video permita la inserción desde YouTube Studio.
+## Desarrollo local
+```bash
+npm install
+npm run dev
+```
 
-## Personalizar contacto
-En `src/main.js`, busca `mailto:contacto@nitortm.example` y reemplázalo por tu correo real.
-Cuando tengas tus redes, se pueden añadir en esa sección.
+## Compilar
+```bash
+npm run build
+npm run preview
+```
 
-## Desplegar en Vercel
-1. Sube el contenido de esta carpeta a un repositorio de GitHub.
-2. En Vercel, importa ese repositorio.
-3. Framework Preset: Vite.
-4. Build Command: `npm run build`.
-5. Output Directory: `dist`.
-6. Pulsa Deploy.
+## Vercel
+- Framework: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
 
-## Recursos oficiales y derechos
-- Garena Free Fire Brand assets: https://ff.garena.com/en/brand/
-- Wallpapers oficiales: https://ff.garena.com/en/wallpaper/
-- Ayuda oficial de YouTube para insertar videos: https://support.google.com/youtube/answer/171780
+## Publicación en GitHub
+Reemplaza el contenido del repositorio con los archivos de esta carpeta. No subas `node_modules` ni `dist`; Vercel los genera durante el despliegue.
 
-El avatar, la insignia de referencia, la carpeta y el botón Start incluidos en el proyecto son los archivos que proporcionaste. Los demás elementos de interfaz se generan con CSS/SVG. Los recursos de Free Fire son propiedad de sus respectivos titulares; este portafolio debe presentarse como proyecto independiente y no oficial.
+## Nota
+NITORTM es un portafolio independiente y no oficial de Garena/Free Fire. Las marcas, personajes y recursos de terceros pertenecen a sus respectivos titulares.
