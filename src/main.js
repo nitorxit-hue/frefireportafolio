@@ -48,14 +48,14 @@ app.innerHTML = `
 <section class="hero" id="inicio">
  <div class="hero-bg"></div><div class="hero-shade"></div><div class="hero-grid"></div>
  <div class="hero-copy">
-  <div class="eyebrow"><i></i> NITORTM STUDIO <b>·</b> FREE FIRE CONTENT</div>
+  <div class="eyebrow"><i></i> NITOR EDITOR <b>·</b> FREE FIRE CONTENIDO</div>
   <div class="hero-brandline"><img src="/assets/images/free-fire-logo.webp" alt="Free Fire"><span>TU GRABACION, CON LA MEJOR EDICION</span></div>
   <h1>NO SOLO<br>JUEGA  <em>IMPACTA.</em></h1>
   <p class="hero-desc">Transformo tus mejores partidas en montajes, highlights y clips con ritmo, efectos y una identidad visual que se hace notar.</p>
   <div class="hero-actions"><a class="btn btn-gold" href="#tarifas">ELIGE TU PRESUPUESTO ${icon.arrow}</a><a class="btn btn-ghost" href="#trabajos">${icon.play} VER EDICIONES</a></div>
   <div class="hero-stats"><div><b>01</b><span>ESTILO PROPIO</span></div><div><b>9:16</b><span>LISTO PARA REDES</span></div><div><b>24/7</b><span>COTIZA POR WHATSAPP</span></div></div>
  </div>
- <div class="hero-character"><div class="character-ring"></div><img src="/assets/images/freefire-character.png" alt="Personaje de Free Fire con capucha y máscara"><div class="rank-chip"><img src="/assets/images/rank-v.webp" alt="Insignia de rango"><span><small>RANK UP YOUR CONTENT</small><b>HEROIC ENERGY</b></span></div><div class="hero-coordinate">NTRM // 001<br><span>BERMUDA SECTOR</span></div></div>
+ <div class="hero-character"><div class="character-ring"></div><img src="/assets/images/freefire-character.png" alt="Personaje de Free Fire con capucha y máscara"><div class="rank-chip"><img src="/assets/images/rank-v.webp" alt="Insignia de rango"><span><small>MEJORA TU CONTENIDO </small><b>EDITOR VERIFICADO</b></span></div><div class="hero-coordinate">NITOR // 001<br><span>MAPA BERMUDA </span></div></div>
  <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span>VENEZUELA · WORLDWIDE CLIENTS</span></div>
 </section>
 <div class="ticker"><div>FREE FIRE <b>✦</b> VIDEO EDITING <b>✦</b> HIGHLIGHTS <b>✦</b> MONTAGES <b>✦</b> SHORTS & REELS <b>✦</b> NITORTM <b>✦</b> </div></div>
