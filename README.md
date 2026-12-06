@@ -1,45 +1,37 @@
-# NITORTM — Portafolio Free Fire (versión mejorada)
+# NITORTM — Free Fire Video Editor
 
-Proyecto Vite + JavaScript + CSS, listo para GitHub y Vercel.
+Landing page responsive para mostrar ediciones de Free Fire y recibir solicitudes de cotización por WhatsApp.
 
-## Qué incluye
-- Diseño responsive en negro, rojo y blanco que conserva la identidad NITORTM.
-- Galería de 10 videos con miniaturas de YouTube, filtros y reproductor emergente.
-- Servicios, proceso de trabajo, presentación, preguntas frecuentes y contacto.
-- Formulario de cotización que prepara el mensaje en WhatsApp.
-- Botón flotante de WhatsApp y navegación móvil.
-- Animaciones suaves y soporte para usuarios que prefieren movimiento reducido.
-- Conserva las imágenes originales dentro de `public/assets/images/`.
+## Incluye
+- Dirección visual gaming premium: negro grafito, dorado/naranja, paneles tácticos y elementos visuales suministrados.
+- Menú principal inspirado en un menú de juego: Inicio, Portafolio, Modos de edición y Precios.
+- Portafolio con filtros y reproductor modal de YouTube.
+- Modos de edición: Highlights/Montages, Shorts/Reels y Humor/Memes.
+- Selector interactivo de presupuesto: $5, $10, $20, $30, $40, $50 y $60 USD.
+- Formulario que prepara un mensaje con nombre, estilo, presupuesto y detalles y abre WhatsApp.
+- Número configurado: +58 412-1354734 (wa.me usa 584121354734, sin + ni espacios).
+- Diseño responsive para móvil y escritorio, navegación móvil, estados accesibles y soporte para movimiento reducido.
 
-## Contacto
-El WhatsApp configurado en `src/main.js` es `+58 420 135 4734`.
-Para cambiarlo, modifica `WHATSAPP_NUMBER` (solo dígitos, con código de país).
+## Importante sobre los precios
+Los valores son opciones de presupuesto del cliente, no una promesa de que cualquier edición cueste ese monto. El texto del sitio aclara que el precio final se acuerda según duración, complejidad, material y revisiones.
 
-## Videos
-Los 10 IDs de YouTube se encuentran en el arreglo `videos` al principio de `src/main.js`.
-Para cambiar un video, reemplaza el valor `id` por el identificador del video de YouTube.
-Ejemplo: `https://www.youtube.com/shorts/ABC123xyz` → `id: 'ABC123xyz'`.
-Si un video no permite inserción, activa la opción de permitir inserción en YouTube Studio o utiliza otro video público.
-
-## Desarrollo local
+## Desarrollo
 ```bash
 npm install
 npm run dev
 ```
-
-## Compilar
+## Producción
 ```bash
 npm run build
 npm run preview
 ```
+En Vercel usa Framework Preset `Vite`, Build Command `npm run build` y Output Directory `dist`.
 
-## Vercel
-- Framework: Vite
-- Build command: `npm run build`
-- Output directory: `dist`
+## Cambiar el WhatsApp
+En `src/main.js`, cambia `WHATSAPP_NUMBER`. Debe ser el número internacional solo con dígitos, sin `+`, espacios ni guiones.
 
-## Publicación en GitHub
-Reemplaza el contenido del repositorio con los archivos de esta carpeta. No subas `node_modules` ni `dist`; Vercel los genera durante el despliegue.
+## Cambiar videos
+Edita el arreglo `videos` al inicio de `src/main.js`. Sustituye los valores `id` por el ID de cada video de YouTube.
 
-## Nota
-NITORTM es un portafolio independiente y no oficial de Garena/Free Fire. Las marcas, personajes y recursos de terceros pertenecen a sus respectivos titulares.
+## Marca y recursos
+NITORTM es un servicio independiente, no oficial ni afiliado a Garena. Free Fire y sus recursos de marca pertenecen a sus respectivos titulares. La página incluye un aviso de no afiliación; para usos comerciales de recursos de marca, revisa los términos y lineamientos oficiales de Garena.
